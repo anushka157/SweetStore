@@ -64,6 +64,7 @@
 // });
 
 require("dotenv").config();
+console.log("SWEETSTORE BACKEND VERSION CHECK 123");
 require("./config/auth");
 
 const express = require("express");

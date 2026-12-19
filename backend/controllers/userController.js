@@ -47,11 +47,11 @@ async function validateUserLogin(req, res) {
       password,
       hashedPassword
     );
-    console.log("PASSWORD ENTERED =", password);
-console.log("HASH FROM DB =", hashedPassword);
-console.log("PASSWORD MATCH =", isValidPassword);
+   
+
+
     if (isValidPassword) {
-      console.log("JWT KEY =", JWT_PRIVATE_KEY);
+      
 console.log("SELLER ID =", seller_id);
       const jwtToken = jwt.sign({
         seller_id

@@ -1,8 +1,75 @@
+// require("dotenv").config();
+// require("./config/auth");
+// const express = require("express");
+// const cors = require("cors");
+// const path = require("path");
+// const productRoutes = require("./routes/productRoutes");
+// const userRoutes = require("./routes/userRoutes");
+// const sellerRoutes = require("./routes/sellerRoutes");
+// const orderRoutes = require("./routes/orderRoutes");
+// const paymentRoutes = require("./routes/paymentRoutes");
+// const adminRoutes = require("./routes/adminRoutes");
+// const reviewRoutes = require("./routes/reviewRoutes");
+// const deliveryPartnerRoutes = require("./routes/deliveryPartnerRoutes");
+// const app = express();
+
+// app.use(cors());
+// app.use(express.json());
+// app.get("/health", (req, res) => {
+//   require("./config/db").query("SELECT 1", (error) => {
+//     res.status(error ? 503 : 200).json({
+//       status: error ? "database_unavailable" : "ok",
+//       paymentsConfigured: Boolean(
+//         process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET,
+//       ),
+//     });
+//   });
+// });
+// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// app.use("/", productRoutes);
+// app.use("/", userRoutes);
+// app.use("/", sellerRoutes);
+// app.use("/", orderRoutes);
+// app.use("/", paymentRoutes);
+// app.use("/", adminRoutes);
+// app.use("/", reviewRoutes);
+// app.use("/", deliveryPartnerRoutes);
+// // app.listen(5005, () => {
+// //     console.log("Server running on port 5005");
+// // });
+
+// const frontendBuildPath = path.join(__dirname, "../frontend/build");
+// <<<<<<< HEAD
+// =======
+
+// >>>>>>> dbe9eba (Fix login authentication)
+// console.log("FRONTEND BUILD:", frontendBuildPath);
+
+// app.use(express.static(frontendBuildPath));
+
+// app.get(/.*/, (req, res) => {
+//   res.sendFile(path.join(frontendBuildPath, "index.html"));
+// });
+
+// <<<<<<< HEAD
+// app.get("/", (req, res) => {
+//     res.sendFile(path.join(frontendBuildPath, "index.html"));
+// });
+// =======
+// >>>>>>> dbe9eba (Fix login authentication)
+// const PORT = process.env.PORT || 5005;
+
+// app.listen(PORT, "0.0.0.0", () => {
+//   console.log(`Server running on port ${PORT}`);
+// });
+
 require("dotenv").config();
 require("./config/auth");
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+
 const productRoutes = require("./routes/productRoutes");
 const userRoutes = require("./routes/userRoutes");
 const sellerRoutes = require("./routes/sellerRoutes");
@@ -11,21 +78,26 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const deliveryPartnerRoutes = require("./routes/deliveryPartnerRoutes");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
 app.get("/health", (req, res) => {
   require("./config/db").query("SELECT 1", (error) => {
     res.status(error ? 503 : 200).json({
       status: error ? "database_unavailable" : "ok",
       paymentsConfigured: Boolean(
-        process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET,
+        process.env.RAZORPAY_KEY_ID &&
+        process.env.RAZORPAY_KEY_SECRET
       ),
     });
   });
 });
+
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 app.use("/", productRoutes);
 app.use("/", userRoutes);
 app.use("/", sellerRoutes);
@@ -34,11 +106,9 @@ app.use("/", paymentRoutes);
 app.use("/", adminRoutes);
 app.use("/", reviewRoutes);
 app.use("/", deliveryPartnerRoutes);
-// app.listen(5005, () => {
-//     console.log("Server running on port 5005");
-// });
 
 const frontendBuildPath = path.join(__dirname, "../frontend/build");
+
 console.log("FRONTEND BUILD:", frontendBuildPath);
 
 app.use(express.static(frontendBuildPath));
@@ -47,9 +117,6 @@ app.get(/.*/, (req, res) => {
   res.sendFile(path.join(frontendBuildPath, "index.html"));
 });
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(frontendBuildPath, "index.html"));
-});
 const PORT = process.env.PORT || 5005;
 
 app.listen(PORT, "0.0.0.0", () => {

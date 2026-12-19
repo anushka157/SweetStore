@@ -17,7 +17,7 @@
 
 require("dotenv").config();
 const mysql = require("mysql2");
-
+console.log("🔥 SWEETSTORE DB FILE LOADED");
 const connection = mysql.createPool({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT || 4000),

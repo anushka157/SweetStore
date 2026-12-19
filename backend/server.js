@@ -96,6 +96,7 @@ app.use(express.json());
 //   });
 // });
 app.get("/health", (req, res) => {
+  console.log("🔥 NEW HEALTH ROUTE IS RUNNING");
   const db = require("./config/db");
 
   db.query(

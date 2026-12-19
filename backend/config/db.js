@@ -30,23 +30,17 @@ const connection = mysql.createPool({
 });
 
 connection.query(
-  "SELECT DATABASE() AS db_name, @@hostname AS db_host",
-  (err, results) => {
-    if (err) {
-      console.error("DATABASE CHECK FAILED:", err.message);
-    } else {
-      console.log("CONNECTED DATABASE:", results[0]);
-    }
-  }
-);
-// Temporary database connection check
-connection.query(
-    "SELECT DATABASE() AS db_name, @@hostname AS db_host",
+    `SELECT
+        COUNT(*) AS total_users,
+        COALESCE(SUM(email = ?), 0) AS seller_account_found,
+        COALESCE(SUM(email = ?), 0) AS customer_account_found
+     FROM user`,
+    ["bakeon5@gmail.com", "test5@gmail.com"],
     (err, results) => {
         if (err) {
-            console.error("DATABASE CHECK FAILED:", err.message);
+            console.error("ACCOUNT CHECK ERROR:", err.message);
         } else {
-            console.log("CONNECTED DATABASE:", results[0]);
+            console.log("RENDER ACCOUNT CHECK:", results);
         }
     }
 );

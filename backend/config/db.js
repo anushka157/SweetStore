@@ -29,4 +29,16 @@ const connection = mysql.createPool({
     connectionLimit: 10
 });
 
+// Temporary database connection check
+connection.query(
+    "SELECT DATABASE() AS db_name, @@hostname AS db_host",
+    (err, results) => {
+        if (err) {
+            console.error("DATABASE CHECK FAILED:", err.message);
+        } else {
+            console.log("CONNECTED DATABASE:", results[0]);
+        }
+    }
+);
+
 module.exports = connection;

@@ -84,18 +84,44 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// app.get("/health", (req, res) => {
+//   require("./config/db").query("SELECT 1", (error) => {
+//     res.status(error ? 503 : 200).json({
+//       status: error ? "database_unavailable" : "ok",
+//       paymentsConfigured: Boolean(
+//         process.env.RAZORPAY_KEY_ID &&
+//         process.env.RAZORPAY_KEY_SECRET
+//       ),
+//     });
+//   });
+// });
 app.get("/health", (req, res) => {
-  require("./config/db").query("SELECT 1", (error) => {
-    res.status(error ? 503 : 200).json({
-      status: error ? "database_unavailable" : "ok",
-      paymentsConfigured: Boolean(
-        process.env.RAZORPAY_KEY_ID &&
-        process.env.RAZORPAY_KEY_SECRET
-      ),
-    });
-  });
-});
+  const db = require("./config/db");
 
+  db.query(
+    "SELECT DATABASE() AS db_name, @@hostname AS db_host",
+    (error, results) => {
+      if (error) {
+        console.error("HEALTH DATABASE ERROR:", error.message);
+
+        return res.status(503).json({
+          status: "database_unavailable"
+        });
+      }
+
+      console.log("HEALTH DATABASE RESULT:", results);
+
+      return res.status(200).json({
+        status: "ok",
+        database: results[0].db_name,
+        paymentsConfigured: Boolean(
+          process.env.RAZORPAY_KEY_ID &&
+          process.env.RAZORPAY_KEY_SECRET
+        )
+      });
+    }
+  );
+});
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/", productRoutes);
